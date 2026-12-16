@@ -1,0 +1,43 @@
+{
+  "_comment": "BUILDER-OWNED. Steps the factory replays on the emulator. Each flow starts from a fresh launch. Step kinds: tap (visible text or content description), type (text into the focused field), back, wait_for (text must appear), shot (screenshot name, max 4 across all flows).",
+  "flows": [
+    {"name": "add", "steps": [
+      {"wait_for": "Watch List"},
+      {"tap": "Add Title"},
+      {"tap": "Title"},
+      {"type": "Alien"},
+      {"tap": "Movie"},
+      {"tap": "Save"},
+      {"wait_for": "Alien"},
+      {"wait_for": "Movie"},
+      {"shot": "01-added"},
+      {"tap": "Add Title"},
+      {"tap": "Title"},
+      {"type": "alien"},
+      {"tap": "Save"},
+      {"wait_for": "Already on your list"},
+      {"shot": "02-duplicate"},
+      {"tap": "Cancel"},
+      {"wait_for": "Pick one for me"}
+    ]},
+    {"name": "pick-search", "steps": [
+      {"wait_for": "Pick one for me"},
+      {"tap": "Pick one for me"},
+      {"wait_for": "Tonight: Alien"},
+      {"tap": "OK"},
+      {"tap": "Search titles"},
+      {"type": "zzz"},
+      {"wait_for": "No matches"}
+    ]},
+    {"name": "watched", "steps": [
+      {"wait_for": "Mark Alien watched"},
+      {"tap": "Mark Alien watched"},
+      {"tap": "Star 4"},
+      {"tap": "Save"},
+      {"tap": "Watched tab"},
+      {"wait_for": "4 stars"},
+      {"wait_for": "Alien"},
+      {"shot": "03-watched"}
+    ]}
+  ]
+}
